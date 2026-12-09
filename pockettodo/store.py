@@ -1,6 +1,17 @@
+import csv
+import io
 import json
 import os
 from pathlib import Path
+
+def export_csv() -> str:
+    items = load()
+    output = io.StringIO()
+    writer = csv.writer(output)
+    writer.writerow(["id", "title", "done"])
+    for item in items:
+        writer.writerow([item["id"], item["title"], item["done"]])
+    return output.getvalue()
 
 
 def data_path() -> Path:

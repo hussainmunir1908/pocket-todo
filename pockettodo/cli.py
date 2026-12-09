@@ -15,6 +15,7 @@ def build_parser() -> argparse.ArgumentParser:
     done.add_argument("id", type=int)
 
     sub.add_parser("list", help="list tasks")
+    sub.add_parser("export", help="export tasks as CSV")
     return parser
 
 
@@ -35,6 +36,8 @@ def main(argv: list[str] | None = None) -> int:
         for item in store.load():
             mark = "x" if item["done"] else " "
             print(f"[{mark}] {item['id']} {item['title']}")
+    elif args.command == "export":
+        print(store.export_csv(), end="")
     return 0
 
 

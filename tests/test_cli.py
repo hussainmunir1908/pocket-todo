@@ -40,6 +40,14 @@ class CliTest(unittest.TestCase):
             code, _ = self.run_cli("done", "9")
         self.assertEqual(code, 1)
 
+    def test_export_csv(self):
+        self.run_cli("add", "item 1")
+        self.run_cli("add", "item, 2")
+        code, out = self.run_cli("export")
+        self.assertEqual(code, 0)
+        expected = "id,title,done\n1,item 1,False\n2,\"item, 2\",False\n"
+        self.assertEqual(out.replace("\r\n", "\n"), expected)
+
 
 if __name__ == "__main__":
     unittest.main()

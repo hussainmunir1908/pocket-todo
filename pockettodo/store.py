@@ -35,3 +35,13 @@ def complete(item_id: int) -> dict:
             save(items)
             return item
     raise KeyError(item_id)
+
+
+def undo(item_id: int) -> dict:
+    items = load()
+    for item in items:
+        if item["id"] == item_id:
+            item["done"] = False
+            save(items)
+            return item
+    raise KeyError(item_id)

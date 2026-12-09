@@ -14,6 +14,9 @@ def build_parser() -> argparse.ArgumentParser:
     done = sub.add_parser("done", help="mark a task as done")
     done.add_argument("id", type=int)
 
+    undo = sub.add_parser("undo", help="mark a task as pending")
+    undo.add_argument("id", type=int)
+
     sub.add_parser("list", help="list tasks")
     return parser
 
@@ -31,6 +34,13 @@ def main(argv: list[str] | None = None) -> int:
             print(f"no task with id {args.id}", file=sys.stderr)
             return 1
         print(f"done {item['id']}: {item['title']}")
+    elif args.command == "undo":
+        try:
+            item = store.undo(args.id)
+        except KeyError:
+            print(f"no task with id {args.id}", file=sys.stderr)
+            return 1
+        print(f"Task {item['id']} marked as pending")
     elif args.command == "list":
         for item in store.load():
             mark = "x" if item["done"] else " "

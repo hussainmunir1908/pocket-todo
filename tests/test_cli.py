@@ -40,6 +40,20 @@ class CliTest(unittest.TestCase):
             code, _ = self.run_cli("done", "9")
         self.assertEqual(code, 1)
 
+    def test_undo_marks_task_pending(self):
+        self.run_cli("add", "write report")
+        self.run_cli("done", "1")
+        code, out = self.run_cli("undo", "1")
+        self.assertEqual(code, 0)
+        self.assertEqual(out.strip(), "Task 1 marked as pending")
+        _, list_out = self.run_cli("list")
+        self.assertIn("[ ] 1 write report", list_out)
+
+    def test_undo_unknown_id_fails(self):
+        with contextlib.redirect_stderr(io.StringIO()):
+            code, _ = self.run_cli("undo", "9")
+        self.assertEqual(code, 1)
+
 
 if __name__ == "__main__":
     unittest.main()

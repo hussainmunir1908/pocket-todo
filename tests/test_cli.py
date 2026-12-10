@@ -48,11 +48,12 @@ class CliTest(unittest.TestCase):
         self.assertIn("(due 2020-01-01)", list_out)
 
     def test_add_with_invalid_due_date_fails(self):
-        err = io.StringIO()
-        with contextlib.redirect_stderr(err):
-            code, _ = self.run_cli("add", "bad date task", "--due", "not-a-date")
-        self.assertEqual(code, 1)
-        self.assertIn("Error: invalid date format", err.getvalue())
+        for bad_date in ["not-a-date", "20261231", "2026-12", "26-12-31"]:
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                code, _ = self.run_cli("add", "bad date task", "--due", bad_date)
+            self.assertEqual(code, 1)
+            self.assertIn("Error: invalid date format", err.getvalue())
 
     def test_list_overdue_tasks(self):
         self.run_cli("add", "past task", "--due", "2000-01-01")

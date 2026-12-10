@@ -1,5 +1,6 @@
 import json
 import os
+import re
 from datetime import date
 from pathlib import Path
 
@@ -22,6 +23,8 @@ def save(items: list[dict]) -> None:
 
 def add(title: str, due: str | None = None) -> dict:
     if due is not None:
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", due):
+            raise ValueError("invalid date format")
         try:
             date.fromisoformat(due)
         except ValueError:
